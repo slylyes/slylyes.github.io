@@ -1,319 +1,477 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyes SID ALI · Portfolio</title>
+<meta name="description" content="Portfolio de Lyes SID ALI, ingénieur de production en alternance chez Atos et étudiant en Master MIAGE à l'Université Paris Dauphine – PSL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an arcade cabinet, playful but with every fact readable
+   IDEA a retro arcade game whose levels are the CV: player sheet, skill tree, quest log, inventory, final boss
+   PICTURE a synthwave horizon (sun + perspective grid) on the title screen, with an original pixel robot guide
+   COLOUR night #0d0221, magenta #ff2a6d, cyan #05d9e8, coin yellow #f9c80e, grid violet #b026ff
+   TYPE Press Start 2P for titles and HUD, VT323 for body text
+   LAYOUT title screen full height; levels are bands of panels in a 1100px column; phone stacks everything */
+:root{color-scheme:dark;--night:#0d0221;--deep:#1a0b3d;--panel:#150836;--mag:#ff2a6d;--cyan:#05d9e8;--coin:#f9c80e;--vio:#b026ff;--ink:#f3eaff;--muted:#b9a8e6;--line:#3b2477}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:22px/1.35 "VT323",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.4;margin:0}
+a{color:var(--cyan)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
 
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-YNBMVD56V6"></script>
-	<script>
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
+/* HUD */
+.hud{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(4vw,16px);background:rgba(13,2,33,.92);border-bottom:2px solid var(--vio);backdrop-filter:blur(6px)}
+.hud .me{font-family:"Press Start 2P";font-size:12px;color:var(--coin);text-decoration:none;margin-right:auto}
+.hud nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.hud nav a{font-family:"Press Start 2P";font-size:10px;color:var(--ink);text-decoration:none;padding:8px 2px}
+.hud nav a:hover,.hud nav a.on{color:var(--mag)}
+.hud nav a.lock{color:#6d5a9e}
+.hud nav a.lock::before{content:"× ";color:#6d5a9e}
+.coins{font-family:"Press Start 2P";font-size:10px;color:var(--coin);white-space:nowrap}
+.mode{font-family:"Press Start 2P";font-size:9px;background:none;border:2px solid var(--cyan);color:var(--cyan);padding:8px 10px;cursor:pointer;min-height:36px}
+.mode:hover{background:var(--cyan);color:var(--night)}
 
-	gtag('config', 'G-YNBMVD56V6');
-	</script>
+/* Title screen */
+.title{position:relative;min-height:calc(100svh - 58px);display:grid;place-items:end center;overflow:hidden;padding:40px 16px 56px;background:linear-gradient(#0d0221 0%,#2b0b5e 52%,#4a0d67 62%,#0d0221 62.2%)}
+.sun{position:absolute;left:50%;top:5%;width:min(52vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#f9c80e 10%,#ff6c11 45%,#ff2a6d 80%);-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(to bottom,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%,#000 97%);box-shadow:0 0 80px rgba(255,42,109,.55)}
+.grid{position:absolute;left:-50%;right:-50%;bottom:0;height:38%;background-image:linear-gradient(var(--vio) 2px,transparent 2px),linear-gradient(90deg,var(--vio) 2px,transparent 2px);background-size:60px 40px;transform:perspective(300px) rotateX(62deg);transform-origin:top;opacity:.75;animation:run 1.6s linear infinite}
+@keyframes run{to{background-position:0 40px}}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.18) 3px 4px)}
+.screen{position:relative;z-index:2;text-align:center;max-width:820px;background:rgba(13,2,33,.78);border:3px solid var(--vio);box-shadow:0 0 0 3px var(--night),0 0 40px rgba(176,38,255,.45);padding:clamp(22px,4vw,40px) clamp(16px,3vw,36px)}
+.screen h1{font-size:clamp(22px,5vw,46px);color:#fff;text-shadow:4px 4px 0 var(--mag),8px 8px 0 var(--vio)}
+.screen .role{font-family:"Press Start 2P";font-size:clamp(10px,1.6vw,14px);color:var(--cyan);margin:22px 0 10px}
+.screen .type{min-height:3.2em;font-size:24px;color:var(--ink);margin:12px auto 26px;max-width:640px}
+.start{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{font-family:"Press Start 2P";font-size:12px;padding:16px 20px;min-height:48px;cursor:pointer;border:0;background:var(--coin);color:#3a1600;box-shadow:inset -4px -4px 0 #c47f00,inset 4px 4px 0 #fff1a8,0 6px 0 #6b3a00}
+.btn:active{transform:translateY(4px);box-shadow:inset -4px -4px 0 #c47f00,inset 4px 4px 0 #fff1a8,0 2px 0 #6b3a00}
+.btn.alt{background:var(--cyan);color:#022a2e;box-shadow:inset -4px -4px 0 #038b94,inset 4px 4px 0 #b9f8fc,0 6px 0 #01474c}
+.blink{animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:20px;color:var(--muted);margin-top:22px}
 
-	<!-- Google Tag Manager -->
-	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	})(window,document,'script','dataLayer','GTM-WJL3PPBQ');</script>
-	<!-- End Google Tag Manager -->
+/* Levels */
+.level{padding:clamp(40px,6vw,80px) max(5vw,16px);border-top:2px solid var(--line)}
+.level:nth-of-type(even){background:var(--deep)}
+.wrap{max-width:1100px;margin:0 auto}
+.tag{display:inline-block;font-family:"Press Start 2P";font-size:10px;color:var(--night);background:var(--mag);padding:6px 8px;margin-bottom:14px}
+.level h2{font-size:clamp(16px,2.6vw,24px);color:#fff;margin-bottom:18px}
+.locked .content{display:none}
+.lockcard{display:none;border:2px dashed #6d5a9e;padding:28px;text-align:center;color:var(--muted)}
+.locked .lockcard{display:block}
+.lockcard .px{font-size:12px;color:#8f7cc4;margin-bottom:10px}
+.panel{background:var(--panel);border:2px solid var(--line);box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.next{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 
-	<meta charset="UTF-8" />
-	<meta name="viewport">
-	<title>Lyes SID ALI - Portfolio</title>
-	<link rel="stylesheet" href="styles/style.css" type="text/css">
-	<link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
-	<link rel="stylesheet" href="styles/glitch.css">
+/* Robot guide */
+.npc{display:flex;gap:14px;align-items:flex-start;margin:6px 0 24px}
+.npc svg{flex:none;width:64px;height:64px;image-rendering:pixelated}
+.bubble{position:relative;background:#fff;color:#1a0b3d;padding:12px 14px;font-size:21px;border:3px solid #1a0b3d;box-shadow:4px 4px 0 var(--vio);max-width:700px}
+.bubble b{font-family:"Press Start 2P";font-size:9px;display:block;color:var(--mag);margin-bottom:6px}
 
+/* Player sheet */
+.stats{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.stats li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.stats span:first-child{color:var(--muted)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.perk{border:2px solid var(--cyan);color:var(--cyan);padding:4px 10px;font-size:20px}
+
+/* Skill tree */
+.riddle{margin:10px 0 20px}
+.riddle p{margin:0 0 12px;font-size:23px;color:#fff}
+.riddle form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.riddle input{font:inherit;font-size:22px;padding:8px 12px;min-height:48px;background:#0d0221;color:#fff;border:2px solid var(--cyan);width:min(100%,280px)}
+.msg{min-height:1.4em;color:var(--coin)}
+.cheat{background:none;border:2px solid var(--mag);color:var(--mag);padding:8px 12px;cursor:pointer;min-height:44px}
+.cheat:hover{background:var(--mag);color:#fff}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.branch h3{font-size:11px;color:var(--coin);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#0d0221;border:1px solid var(--vio);padding:2px 8px;font-size:19px}
+.tree.sealed{filter:grayscale(1) blur(3px);opacity:.35;pointer-events:none;user-select:none}
+
+/* Quest log */
+.quests{display:grid;gap:16px}
+.quest{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:16px}
+.quest .when{font-family:"Press Start 2P";font-size:9px;color:var(--cyan);line-height:1.8}
+.quest h3{font-size:12px;color:#fff;margin-bottom:6px}
+.quest .where{color:var(--muted);margin-bottom:6px}
+.quest ul{margin:0;padding-left:18px}
+.quest li::marker{content:"▸ ";color:var(--mag)}
+.side h3{color:var(--muted)}
+
+/* Inventory */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font-family:"Press Start 2P";font-size:9px;padding:10px 12px;min-height:40px;background:#0d0221;color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--coin);color:var(--coin)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:16px}
+.item{display:flex;flex-direction:column;gap:8px}
+.item .rar{font-family:"Press Start 2P";font-size:8px;align-self:flex-start;padding:4px 6px;color:#0d0221}
+.r-leg{background:var(--coin)}.r-epi{background:var(--mag)}.r-rare{background:var(--cyan)}.r-com{background:#8f7cc4}
+.item h3{font-size:11px;color:#fff;line-height:1.6}
+.item p{margin:0}
+.item .stack{color:var(--muted);font-size:19px}
+.item a{font-size:20px;margin-top:auto}
+
+/* Saves and contact */
+.saves{display:grid;gap:12px}
+.save{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:baseline}
+.save .slot{font-family:"Press Start 2P";font-size:9px;color:var(--coin)}
+.save b{color:#fff;font-weight:400}
+.boss{text-align:center}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:20px;text-align:left}
+.links a{display:block;padding:14px;border:2px solid var(--cyan);text-decoration:none;color:var(--ink);background:#0d0221}
+.links a:hover{background:var(--cyan);color:var(--night)}
+.links .px{font-size:10px;color:var(--coin);display:block;margin-bottom:6px}
+.links a:hover .px{color:var(--night)}
+.coin{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#f9c80e 45%,#c47f00);border:2px solid #6b3a00;cursor:pointer;vertical-align:middle;padding:0;margin:0 4px;animation:spin 1.4s linear infinite}
+.coin.got{visibility:hidden}
+@keyframes spin{50%{transform:scaleX(.25)}}
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--muted);font-size:19px;border-top:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--coin);color:#3a1600;font-family:"Press Start 2P";font-size:10px;padding:12px 16px;box-shadow:0 4px 0 #6b3a00;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+
+/* Level backgrounds: stars, faint horizon grid, drifting sprites */
+.level{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.level>.wrap{position:relative;z-index:2}
+.level::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#05d9e8 50%,transparent 51%),radial-gradient(2px 2px at 47% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 44%,#ff2a6d 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 70%,#05d9e8 50%,transparent 51%),radial-gradient(2px 2px at 6% 82%,#f9c80e 50%,transparent 51%),radial-gradient(1px 1px at 38% 88%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 94% 8%,#fff 50%,transparent 51%);background-size:420px 420px;opacity:.55;animation:twinkle 4s ease-in-out infinite alternate}
+.level::after{content:"";position:absolute;left:-40%;right:-40%;bottom:0;height:150px;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(176,38,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(176,38,255,.35) 1px,transparent 1px);background-size:50px 34px;transform:perspective(260px) rotateX(60deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+@keyframes twinkle{from{opacity:.25}to{opacity:.7}}
+.sprite{position:absolute;z-index:1;pointer-events:none;width:44px;height:32px;opacity:.28;animation:drift linear infinite}
+.sprite.big{width:70px;height:52px;opacity:.18}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 120px))}}
+.sprite.bob{animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-14px)}}
+
+/* Riddle extras */
+.clue{margin:12px 0 0;color:var(--muted);text-decoration:underline}
+.keybox{text-align:center;margin-top:16px}
+.key{background:none;border:0;cursor:pointer;padding:10px;animation:keyin .7s cubic-bezier(.2,1.6,.4,1) both,keyfloat 1.6s ease-in-out .7s infinite alternate}
+.key svg{width:120px;height:60px;display:block;filter:drop-shadow(0 0 10px rgba(249,200,14,.8))}
+.key:hover svg{filter:drop-shadow(0 0 18px #f9c80e)}
+.key.fly{animation:keyfly .6s ease-in forwards}
+@keyframes keyin{from{transform:translateY(-80px) rotate(-200deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes keyfloat{to{transform:translateY(-10px) rotate(-6deg)}}
+@keyframes keyfly{to{transform:translateY(120px) scale(.3) rotate(90deg);opacity:0}}
+.keytxt{font-size:9px;color:var(--coin);margin:6px 0 0}
+.tree.opening{animation:open .8s ease-out}
+@keyframes open{from{filter:brightness(3) blur(4px);transform:scale(.97)}to{filter:none;transform:none}}
+
+/* Hidden coins and secrets */
+.coin.hid{opacity:.14;animation:none;width:14px;height:14px;border-width:1px}
+.coin.hid:hover,.coin.hid:focus-visible{opacity:1;animation:spin 1.4s linear infinite}
+.insert{font:inherit;color:var(--coin);background:none;border:0;padding:4px 2px;cursor:pointer}
+.insert:hover{animation:none;text-shadow:0 0 10px var(--coin)}
+.insert.done{color:var(--muted);animation:none;cursor:default}
+.qblock{font-family:"Press Start 2P";font-size:12px;width:34px;height:34px;padding:0;cursor:pointer;color:#fff;background:#d98c00;border:0;box-shadow:inset -3px -3px 0 #8a4b00,inset 3px 3px 0 #ffd36b;animation:qb 1.2s steps(2) infinite}
+.qblock.used{background:#6d5a9e;box-shadow:inset -3px -3px 0 #3b2477,inset 3px 3px 0 #8f7cc4;color:transparent;animation:none;cursor:default}
+.qblock.hit{animation:bump .25s}
+@keyframes qb{50%{color:#fff6b0}}
+@keyframes bump{50%{transform:translateY(-10px)}}
+.botbtn{background:none;border:0;padding:0;cursor:pointer;flex:none}
+.botbtn:hover svg{transform:rotate(-8deg)}
+.botbtn svg{transition:transform .2s}
+.chip.bug{font:inherit;font-size:19px;color:var(--mag);cursor:pointer;border-color:var(--mag);animation:glitch 1.8s steps(1) infinite}
+.chip.fixed{color:var(--ink);border-color:var(--vio);animation:none;cursor:default}
+@keyframes glitch{0%{transform:none;text-shadow:none}8%{transform:translate(2px,-1px);text-shadow:-2px 0 var(--cyan),2px 0 var(--mag)}12%{transform:translate(-2px,1px)}16%{transform:none;text-shadow:none}62%{transform:skewX(-12deg);text-shadow:2px 0 var(--cyan)}66%{transform:none;text-shadow:none}}
+.target{z-index:4;pointer-events:auto;opacity:.85;background:none;border:0;padding:0;cursor:crosshair;width:52px;height:38px}
+.target svg{width:100%;height:100%;display:block}
+.target.boom{animation:boom .45s ease-out forwards!important}
+@keyframes boom{to{transform:scale(2.4);opacity:0;filter:brightness(4)}}
+@media(prefers-reduced-motion:reduce){.level::before,.sprite,.key,.chip.bug{animation:none}.target{animation:drift 60s linear infinite!important}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.quest{grid-template-columns:minmax(0,1fr);gap:6px}.stats li{grid-template-columns:minmax(0,1fr)}.save{grid-template-columns:minmax(0,1fr);gap:2px}.hud nav{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){.grid,.blink,.coin{animation:none}html{scroll-behavior:auto}}
+</style>
 </head>
-
-
 <body>
 
-	<!-- Google Tag Manager (noscript) -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJL3PPBQ"
-	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-	<!-- End Google Tag Manager (noscript) -->
-	<!-- HEADER -->
-	<header id="header">
-		<nav class="row">
-			<a class="col-lg-6 col-md-12 col-12"><B>Lyes SID ALI</B></a>
-			<a href="#posa" class="col-lg-1 col-md-2 col-12" data-text="Accueil" id="accp">Accueil</a>
-			<a href="#posp" class="col-lg-1 col-md-2 col-12 " data-text="Présentation" id="presp">Présentation</a>
-			<a href="#posf" class="col-lg-2 col-md-5 col-12 " data-text="Formations & Compétences" id="forp">Formations
-				& Compétences</a>
-			<a href="#pospj" class="col-lg-1 col-md-2 col-12 " data-text="Projets" id="prop">Projets</a>
-			<a href="#posc" class="col-lg-1 col-md-1 col-12 " data-text="Contact" id="conp">Contact</a>
-		</nav>
-	</header>
+<header class="hud">
+  <a class="me" href="#accueil">LYES SID ALI</a>
+  <nav aria-label="Niveaux">
+    <a href="#niveau-1" data-l="1">1 Joueur</a>
+    <a href="#niveau-2" data-l="2">2 Compétences</a>
+    <a href="#niveau-3" data-l="3">3 Quêtes</a>
+    <a href="#niveau-4" data-l="4">4 Inventaire</a>
+    <a href="#niveau-5" data-l="5">Boss</a>
+  </nav>
+  <span class="coins" id="coins">PIÈCES 0/5</span>
+  <button class="mode" type="button" id="mode">MODE RAPIDE</button>
+</header>
 
+<section class="title" id="accueil">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="screen">
+    <h1>LYES SID ALI</h1>
+    <p class="role">INGÉNIEUR DE PRODUCTION · MASTER MIAGE · PARIS DAUPHINE – PSL</p>
+    <p class="type" id="type"></p>
+    <div class="start">
+      <button class="btn" type="button" id="play">▶ JOUER</button>
+      <button class="btn alt" type="button" id="fast">TOUT VOIR</button>
+    </div>
+    <p class="hint"><button type="button" class="insert blink" id="insert" aria-label="Insert coin">INSERT COIN</button> · « Jouer » débloque les niveaux un par un, « Tout voir » affiche tout le portfolio d'un coup.</p>
+  </div>
+</section>
 
-	<main>
-		<!-- ACCEUIL -->
-		<div class="pos" id="posa"></div>
-		<div class="block col-lg-10 col-md-10 col-10" id="accueil">
+<main>
+  <!-- NIVEAU 1 -->
+  <section class="level" id="niveau-1" data-level="1">
+    <div class="wrap">
+      <span class="tag">NIVEAU 1</span>
+      <h2>Le joueur</h2>
+      <div class="lockcard"><p class="px">NIVEAU VERROUILLÉ</p>Appuie sur « Jouer » pour commencer.</div>
+      <div class="content">
+        <div class="npc"><button type="button" class="botbtn" id="bot1" data-coin="2" aria-label="Parler à BYTE"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#bot"/></svg></button>
+          <p class="bubble" id="bub1"><b>BYTE, TON GUIDE</b>Bienvenue, voyageur ! Voici la fiche du joueur. Cinq pièces sont cachées dans le portfolio : sauras-tu toutes les trouver ? Indice : certaines choses réagissent quand on clique dessus…</p></div>
+        <div class="cols">
+          <div class="panel">
+            <ul class="stats">
+              <li><span>Quête actuelle</span><span>Ingénieur de production en alternance chez Atos</span></li>
+              <li><span>Formation</span><span>Master MIAGE, Université Paris Dauphine – PSL (2025 – 2027)</span></li>
+              <li><span>Disponible</span><span>Septembre 2027, en CDI</span></li>
+              <li><span>Base</span><span>Île-de-France, mobile</span></li>
+              <li><span>Langues</span><span>Français, anglais, arabe, kabyle</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <p style="margin-top:0">Je suis étudiant en Master 2 MIAGE à l'Université Paris Dauphine – PSL et ingénieur de production en alternance chez Atos.</p>
+            <p>Mon alternance se termine en septembre 2027 : je suis à l'écoute de nouvelles opportunités en CDI. N'hésitez pas à me contacter !</p>
+            <div class="perks"><span class="perk">Créativité</span><span class="perk">Esprit d'équipe</span><span class="perk">Détermination</span><span class="perk">Curiosité</span></div>
+          </div>
+        </div>
+        <div class="next"><button class="btn" type="button" data-next="2">NIVEAU SUIVANT ▶</button></div>
+      </div>
+    </div>
+  </section>
 
-			<h1>Portfolio</h1>
-			<p id="welcome-text"></p>
-			<p id="content-text"></p>
-			<a href="#posp">
-				<center><img src="images/start.png" alt="image"
-						id="start"></center>
-			</a>
+  <!-- NIVEAU 2 -->
+  <section class="level" id="niveau-2" data-level="2">
+    <div class="wrap">
+      <span class="tag">NIVEAU 2</span>
+      <h2>L'arbre de compétences</h2>
+      <div class="lockcard"><p class="px">NIVEAU VERROUILLÉ</p>Termine le niveau 1 pour y accéder.</div>
+      <div class="content">
+        <div class="npc"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#bot"/></svg>
+          <p class="bubble"><b>BYTE</b>L'arbre est scellé. Résous l'énigme pour obtenir la clé qui l'ouvre ! Et une fois ouvert, psst… un bug s'est glissé parmi les compétences. Corrige-le d'un clic.</p></div>
+        <div class="panel riddle" id="riddle">
+          <p>Quand tu m'as, tout s'ouvre devant toi.<br>Je suis petite, mais ma puissance est là.<br>Le prisonnier espère trouver en moi sa liberté.<br>Qui suis-je ?</p>
+          <form id="answer">
+            <label for="rep" class="px" style="font-size:9px">TA RÉPONSE</label>
+            <input id="rep" type="text" autocomplete="off" placeholder="Une…">
+            <button class="btn alt" type="submit">VÉRIFIER</button>
+            <button class="cheat" type="button" id="cheat">Tricher</button>
+          </form>
+          <p class="clue">Indice : la réponse est sous tes yeux !</p>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="keybox" id="keybox" hidden>
+            <button type="button" class="key" id="key" aria-label="Prendre la clé et ouvrir l'arbre"><svg viewBox="0 0 16 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="1" width="2" height="6" fill="#c47f00"/><rect x="2" y="0" width="4" height="1" fill="#f9c80e"/><rect x="2" y="7" width="4" height="1" fill="#c47f00"/><rect x="2" y="1" width="4" height="6" fill="#f9c80e"/><rect x="3" y="3" width="2" height="2" fill="#150836"/><rect x="6" y="3" width="10" height="2" fill="#f9c80e"/><rect x="6" y="5" width="10" height="1" fill="#c47f00"/><rect x="11" y="5" width="2" height="2" fill="#f9c80e"/><rect x="14" y="5" width="2" height="3" fill="#f9c80e"/><rect x="3" y="1" width="2" height="1" fill="#fff6b0"/></svg></button>
+            <p class="px keytxt blink">CLIQUE SUR LA CLÉ</p>
+          </div>
+        </div>
+        <div class="tree sealed" id="tree">
+          <div class="panel branch"><h3>DEVOPS &amp; CLOUD</h3><div class="chips"><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span><span class="chip">Git</span><span class="chip">Nexus</span><span class="chip">Keycloak (SSO)</span><span class="chip">Configuration et intégration d'outils</span><span class="chip">Scripting</span></div></div>
+          <div class="panel branch"><h3>DÉVELOPPEMENT</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">C</span><span class="chip">C#</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Spring Boot</span><span class="chip">Angular</span><span class="chip">Flutter</span><span class="chip">API REST</span></div></div>
+          <div class="panel branch"><h3>DATA &amp; IA</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">scikit-learn</span><span class="chip">Pandas</span><span class="chip">Hadoop</span><button class="chip bug" type="button" data-coin="3" data-fix="Spark" aria-label="Compétence buguée">Sp@rk_#</button><span class="chip">Entrepôts de données</span><span class="chip">Recherche A*</span><span class="chip">Web sémantique</span></div></div>
+          <div class="panel branch"><h3>BASES DE DONNÉES</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Supabase</span><span class="chip">Redis</span><span class="chip">SGBD</span><span class="chip">BDD distribuées</span><span class="chip">NoSQL</span></div></div>
+          <div class="panel branch"><h3>SYSTÈMES &amp; RÉSEAUX</h3><div class="chips"><span class="chip">Linux</span><span class="chip">TCP/IP</span><span class="chip">Modèle OSI</span><span class="chip">Bash</span><span class="chip">PowerShell</span><span class="chip">Cisco</span><span class="chip">OpenVPN</span><span class="chip">Wireshark</span><span class="chip">Nagios</span><span class="chip">Sécurité</span></div></div>
+          <div class="panel branch"><h3>SI &amp; GESTION</h3><div class="chips"><span class="chip">Architecture SI</span><span class="chip">Gestion de projet agile</span><span class="chip">Aide à la décision</span><span class="chip">Analyse financière</span><span class="chip">Supply chain</span><span class="chip">Marketing</span></div></div>
+        </div>
+        <div class="next" id="next2" hidden><button class="btn" type="button" data-next="3">NIVEAU SUIVANT ▶</button></div>
+      </div>
+    </div>
+  </section>
 
-		</div>
+  <!-- NIVEAU 3 -->
+  <section class="level" id="niveau-3" data-level="3">
+    <div class="wrap">
+      <span class="tag">NIVEAU 3</span>
+      <h2>Le journal de quêtes</h2>
+      <div class="lockcard"><p class="px">NIVEAU VERROUILLÉ</p>Ouvre l'arbre de compétences pour y accéder.</div>
+      <div class="content">
+        <div class="npc"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#bot"/></svg>
+          <p class="bubble"><b>BYTE</b>Chaque quête a rapporté de l'expérience. Voici le journal complet, de la plus récente à la plus ancienne. Attention : un envahisseur rôde dans ce niveau. Abats-le !</p></div>
+        <div class="quests">
+          <article class="panel quest"><p class="when">SEPT. 2025<br>→ SEPT. 2027</p><div><h3>Ingénieur de production en alternance</h3><p class="where">Atos France · Bezons</p><ul>
+            <li>Mise en place d'une forge logicielle automatisée : catalogue d'outils DevOps standardisés que les clients installent sur leur propre infrastructure.</li>
+            <li>Création et maintenance de charts Helm : packaging d'outils pour les installer et les mettre à jour facilement.</li>
+            <li>Automatisation CI/CD : détection des nouvelles versions, construction, publication et déploiement automatiques des mises à jour.</li>
+            <li>Configuration de clusters Kubernetes et création automatisée de ressources.</li>
+            <li>Déploiement de solutions clés en main : conception, conteneurisation et déploiement.</li>
+            <li>Développement de scripts : outils de personnalisation permettant d'adapter les déploiements.</li>
+            <li>Rédaction de documentation technique et de supports de présentation de l'offre.</li></ul></div></article>
+          <article class="panel quest"><p class="when">EN COURS</p><div><h3>Développeur d'applications freelance</h3><ul>
+            <li>Développement d'applications sur mesure, de l'analyse du besoin à la mise en production.</li></ul></div></article>
+          <article class="panel quest"><p class="when">SEPT. 2024<br>→ SEPT. 2025</p><div><h3>Apprenti DevOps</h3><p class="where">Ministère de l'Éducation nationale · Vanves</p><ul>
+            <li>Évolution d'une application d'outillage et système multiprofil avec gestion des droits.</li>
+            <li>Optimisation de la base de données et déploiement sur plusieurs serveurs.</li>
+            <li>Git flow, méthode agile avec Jira et Confluence.</li></ul></div></article>
+          <article class="panel quest"><p class="when">MARS 2024<br>→ JUIL. 2024</p><div><h3>Administrateur réseau et système (stage)</h3><p class="where">Laboratoire d'Imagerie Biomédicale · Paris</p><ul>
+            <li>Configuration de switchs Cisco (SSH, ACL, logs) et d'un serveur OpenVPN.</li>
+            <li>Supervision et gestion de parc (Nagios, Cacti, GLPI), support aux utilisateurs.</li></ul></div></article>
+          <article class="panel quest side"><p class="when">QUÊTES<br>ANNEXES</p><div><h3>Chef de rang et employé polyvalent</h3><p class="where">Hôtels et brasserie à Paris, Carrefour Market · depuis 2023</p><ul>
+            <li>Travail en parallèle des études : rigueur, rythme soutenu et service à une clientèle internationale, en anglais.</li></ul></div></article>
+        </div>
+        <div class="next"><button class="btn" type="button" data-next="4">NIVEAU SUIVANT ▶</button></div>
+      </div>
+    </div>
+  </section>
 
-		<!-- PRESENTATION -->
-		<div class="pos" id="posp"></div>
-		<div class="block hidden" id="presentation">
-			<h2 class="niveau">NIVEAU 1</h2>
-				<!-- <button id="upside">Upside Down</button>   
-					<button id="world">Upside Up</button>	 -->
-			<h2>Présentation</h2>
-			<p>"Nous faisons tous des choix, mais en réalité, ce sont ces choix qui nous font." <br> <em>- «Bioshock 2»,
-					2010</em></p>
-			<p>Actuellement étudiant en 2ème année de licence informatique à Sorbonne Université, je suis à la recherche
-				d'un stage de 3 mois, qui peut débuter en mars 2024 et d'une alternance pour l'année 2024/2025, dans le but de
-				concrétiser mes compétences et de jouer un rôle actif au sein de projets innovants. <br><br>
-				J'ai fait le choix de faire de l'informatique, car passionné depuis le plus jeune âge, je trouve une
-				satisfaction particulière au fait de découvrir constamment de nouvelles notions dans un
-				domaine en constante évolution, et de mettre en pratique des connaissances acquises au fur et à mesur du
-				temps.
-				<br>Voici quelques-unes de mes principales compétences, en particulier mes compétences non techniques, communément appelées "Soft Skills" : <br>
-			</p>
-			<div class="skills">
-				<img src="images/lampe2.png" alt="image">
-				<img src="images/equipe.jpg" alt="image">
-				<img src="images/determinisation.jpg" alt="image">
-				<img src="images/curiosite.png" alt="image">
-				<img src="images/stress.jpg" alt="image">
-			</div>
-			<br>
-			<div class="titres">
-				<span>Créativité</span>
-				<span>Travail d'équipe</span>
-				<span>Détérmination</span>
-				<span>Curiosité</span>
-				<span>Gestion du stress</span>
-			</div>
-			
-			<a href="#posf"><img src="images/etoile.png" alt="image" id="etoile"></a>
-			
-			<br><br>
+  <!-- NIVEAU 4 -->
+  <section class="level" id="niveau-4" data-level="4">
+    <div class="wrap">
+      <span class="tag">NIVEAU 4</span>
+      <h2>L'inventaire de projets</h2>
+      <div class="lockcard"><p class="px">NIVEAU VERROUILLÉ</p>Termine le journal de quêtes pour y accéder.</div>
+      <div class="content">
+        <div class="npc"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#bot"/></svg>
+          <p class="bubble"><b>BYTE</b>Les objets sont classés par rareté. Les légendaires sont utilisés en conditions réelles ! Un coffre secret s'ouvre si tu explores les filtres dans le bon ordre : les données, le code, puis le métier.</p></div>
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button type="button" data-f="all" aria-pressed="true">TOUT</button>
+          <button type="button" data-f="pro" aria-pressed="false">PRO &amp; FREELANCE</button>
+          <button type="button" data-f="ia" aria-pressed="false">DATA &amp; IA</button>
+          <button type="button" data-f="dev" aria-pressed="false">DEV &amp; SYSTÈMES</button>
+        </div>
+        <div class="items" id="items"></div>
+        <div class="next"><button class="btn" type="button" data-next="5">AFFRONTER LE BOSS ▶</button></div>
+      </div>
+    </div>
+  </section>
 
-			<p>Une étoile est cachée quelque part, trouvez la et appuyez dessus afin d'accèder au niveau 2 !</p>
-			<p><u>Indice : Soyez créatifs !</u></p>
-			<span>Vous ne trouvez pas ?    </span>
-			<button class="tricher" id="tricher">Tricher</button>
+  <!-- BOSS -->
+  <section class="level" id="niveau-5" data-level="5">
+    <div class="wrap">
+      <span class="tag">BOSS FINAL</span>
+      <h2>Sauvegardes et contact</h2>
+      <div class="lockcard"><p class="px">NIVEAU VERROUILLÉ</p>Explore l'inventaire pour affronter le boss.</div>
+      <div class="content">
+        <div class="cols">
+          <div class="panel">
+            <h3 class="px" style="font-size:11px;color:var(--coin);margin-bottom:14px">FICHIERS DE SAUVEGARDE</h3>
+            <div class="saves">
+              <div class="save"><span class="slot">2025–27</span><span><b>Master MIAGE</b>, Université Paris Dauphine – PSL, en apprentissage</span></div>
+              <div class="save"><span class="slot">2023–25</span><span><b>Licence d'informatique</b>, Sorbonne Université, en apprentissage</span></div>
+              <div class="save"><span class="slot">2022–23</span><span><b>Portail Sciences Formelles</b>, Sorbonne Université</span></div>
+              <div class="save"><span class="slot">2021–22</span><span><b>Baccalauréat scientifique</b>, mention Bien</span></div>
+            </div>
+          </div>
+          <div class="panel boss">
+            <div class="npc" style="justify-content:center"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#bot"/></svg>
+              <p class="bubble" style="text-align:left"><b>BYTE</b>Le boss final, c'est toi, recruteur ! Une seule action permet de gagner : envoyer un message.</p></div>
+            <div class="links">
+              <a href="mailto:sidali04lyes@gmail.com"><span class="px">E-MAIL</span>sidali04lyes@gmail.com</a>
+              <a href="https://www.linkedin.com/in/lyes-sid-ali-5bb17b268" target="_blank" rel="noopener"><span class="px">LINKEDIN</span>lyes-sid-ali</a>
+              <a href="https://github.com/slylyes" target="_blank" rel="noopener"><span class="px">GITHUB</span>slylyes</a>
+              <a href="CV_Lyes_SIDALI.pdf" target="_blank" rel="noopener"><span class="px">CV</span>Télécharger le CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-			
+<footer>Lyes SID ALI · Portfolio arcade · mis à jour en novembre 2026</footer>
+<div class="toast" id="toast" role="status"></div>
 
-		</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="inv" viewBox="0 0 11 8" shape-rendering="crispEdges"><path fill="#05d9e8" d="M2 0h1v1H2zM8 0h1v1H8zM3 1h5v1H3zM2 2h7v1H2zM1 3h2v1H1zM4 3h3v1H4zM8 3h2v1H8zM0 4h11v1H0zM0 5h1v1H0zM2 5h7v1H2zM10 5h1v1h-1zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM3 7h2v1H3zM6 7h2v1H6z"/></symbol>
+  <symbol id="ghost" viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#ff2a6d" d="M5 0h4v1h2v1h1v2h1v10h-2v-1h-1v1H9v-2H8v2H6v-2H5v2H3v-1H2v1H1V4h1V2h1V1h2z"/><path fill="#fff" d="M3 4h3v3H3zM8 4h3v3H8z"/><path fill="#1a0b3d" d="M4 5h2v2H4zM9 5h2v2H9z"/></symbol>
+  <symbol id="star" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#f9c80e" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></symbol>
+  <symbol id="bot" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="7" y="0" width="2" height="2" fill="#f9c80e"/><rect x="7.5" y="2" width="1" height="1" fill="#b9a8e6"/>
+    <rect x="3" y="3" width="10" height="7" fill="#05d9e8"/><rect x="3" y="3" width="10" height="1" fill="#b9f8fc"/>
+    <rect x="4" y="5" width="8" height="3" fill="#0d0221"/><rect x="5" y="6" width="2" height="1" fill="#ff2a6d"/><rect x="9" y="6" width="2" height="1" fill="#ff2a6d"/>
+    <rect x="2" y="5" width="1" height="3" fill="#038b94"/><rect x="13" y="5" width="1" height="3" fill="#038b94"/>
+    <rect x="5" y="10" width="6" height="4" fill="#b026ff"/><rect x="7" y="11" width="2" height="1" fill="#f9c80e"/>
+    <rect x="3" y="11" width="2" height="2" fill="#05d9e8"/><rect x="11" y="11" width="2" height="2" fill="#05d9e8"/>
+    <rect x="5" y="14" width="2" height="2" fill="#3b2477"/><rect x="9" y="14" width="2" height="2" fill="#3b2477"/>
+  </symbol>
+</svg>
 
-		<!-- FORMATIONS ET COMPETENCES -->
-		<div class="pos" id="posf"></div>
-		<div class="block hidden" id="formations">
-			<h2 class="niveau">NIVEAU 2</h2>
-			<h2>Formations & Compétences</h2>
+<script>
+{
+const P=[
+ {f:'pro',r:'leg',rn:'LÉGENDAIRE',n:'FASTEA',d:'Forge logicielle multiclient chez Atos : un catalogue de 9 outils DevOps que chaque client installe et met à jour en autonomie. Sujet de mon mémoire de M1.',s:'Kubernetes · Helm · Jenkins · Nexus · Keycloak',l:''},
+ {f:'pro',r:'leg',rn:'LÉGENDAIRE',n:'Maalka',d:'Application de gestion d\'un magasin de location de robes, utilisée chaque jour par le personnel : catalogue, contrats, calendrier, suivi financier, factures PDF.',s:'Next.js · React · TypeScript · Supabase · Vercel',l:''},
+ {f:'pro',r:'leg',rn:'LÉGENDAIRE',n:'Socle Commerce',d:'Logiciel de gestion modulaire pour petits commerces et restaurants : chaque client active les modules dont il a besoin (caisse, stock, facturation, réservations…).',s:'TypeScript · Node.js · Fastify · React · PostgreSQL',l:''},
+ {f:'pro',r:'leg',rn:'LÉGENDAIRE',n:'VGP Check',d:'Application mobile de contrôle technique : checklist guidée en 4 étapes et génération de rapports PDF réglementaires.',s:'Flutter · Dart',l:'https://github.com/slylyes/VGP-CHECKLIST'},
+ {f:'ia',r:'epi',rn:'ÉPIQUE',n:'Le passeport, une frontière invisible',d:'Data visualisation interactive sur l\'évolution de la liberté de voyager selon les passeports, de 2006 à 2025. Projet en binôme.',s:'D3.js · JavaScript',l:'https://slylyes.github.io/frontiere-invisible/',lt:'Voir le site ▸'},
+ {f:'ia',r:'rare',rn:'RARE',n:'Rubik\'s Cube et recherche A*',d:'Résolution du Rubik\'s Cube comme problème de recherche : moteur A*, heuristique admissible et mesure des performances. Équipe de 4.',s:'Java',l:'https://github.com/slylyes/rubiks-cube-astar'},
+ {f:'ia',r:'rare',rn:'RARE',n:'ML Bank',d:'Prédiction de la conversion de clients bancaires : comparaison de 5 algorithmes de classification et analyse des résultats.',s:'Python · scikit-learn · Pandas',l:'https://github.com/slylyes/ML-bank'},
+ {f:'ia',r:'rare',rn:'RARE',n:'Modèle IA RATP / SNCF',d:'Prédiction du temps d\'attente du métro à quai et du nombre de passagers des prochaines années.',s:'Python · MapReduce',l:'https://github.com/KarimWafik11/projet_data'},
+ {f:'dev',r:'epi',rn:'ÉPIQUE',n:'TALKMe',d:'Base de données relationnelle distribuée sur 3 machines, interrogeable par API REST.',s:'Java · Quarkus · Maven',l:'https://github.com/slylyes/TALKMe'},
+ {f:'dev',r:'rare',rn:'RARE',n:'Finance Tracker',d:'Application full-stack de suivi des revenus, des dépenses et des objectifs d\'épargne, avec une API REST documentée.',s:'Spring Boot · Angular · PostgreSQL',l:'https://github.com/slylyes/Finance-Tracker'},
+ {f:'dev',r:'com',rn:'COMMUN',n:'Blogger Box',d:'Application de blog : publication d\'articles et classement par catégories.',s:'Spring Boot · Angular · PostgreSQL',l:'https://github.com/slylyes/blogger-box-backend'},
+ {f:'dev',r:'com',rn:'COMMUN',n:'SGPA',d:'Application desktop de gestion de pharmacie : ventes, stocks, commandes et rôles utilisateurs.',s:'Java · JavaFX · MySQL',l:'https://github.com/slylyes/SGPA'},
+ {f:'dev',r:'rare',rn:'RARE',n:'KALM',d:'Le jeu Quoridor en 3D, avec une IA à 3 niveaux de difficulté.',s:'C# · Unity',l:'https://github.com/slylyes/KALM'},
+ {f:'dev',r:'com',rn:'COMMUN',n:'Réseau de fibres optiques',d:'Reconstitution d\'un réseau et comparaison de structures de données (listes, tables de hachage, arbres, graphes).',s:'C · Gnuplot',l:'https://github.com/slylyes/Projet-Reconstitution-Reseau'}
+];
+const KEY='arcade-lyes-v3';
+let st={lv:0,coins:[],open:false};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)st=Object.assign(st,d);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2200);};
 
+const render=()=>{
+  $$('.level').forEach(s=>s.classList.toggle('locked',+s.dataset.level>st.lv));
+  $$('.hud nav a').forEach(a=>a.classList.toggle('lock',+a.dataset.l>st.lv));
+  const sealed=!st.open;
+  $('#tree').classList.toggle('sealed',sealed);
+  $('#riddle').hidden=!sealed;
+  $$('.chip.bug,.chip.fixed').forEach(c=>{const g=st.coins.includes(3);c.classList.toggle('bug',!g);c.classList.toggle('fixed',g);c.textContent=g?c.dataset.fix:'Sp@rk_#';});
+  const tg=$('.target');if(tg)tg.hidden=st.coins.includes(4);
+  $('#next2').hidden=sealed;
+  $('#coins').textContent='PIÈCES '+st.coins.length+'/5';
+  $$('.coin').forEach(c=>c.classList.toggle('got',st.coins.includes(+c.dataset.coin)));
+  $('#insert').classList.toggle('done',st.coins.includes(1));$('#insert').textContent=st.coins.includes(1)?'CRÉDIT 1':'INSERT COIN';
+  $('#mode').textContent=st.lv>=5?'REJOUER':'MODE RAPIDE';
+};
+const go=n=>{st.lv=Math.max(st.lv,n);save();render();document.getElementById('niveau-'+n).scrollIntoView();};
 
-			<div class="block formation">
-				<h3>LICENCE INFORMATIQUE</h3>
-				<ul>
-					<li>Licence générale en informatique parcours en apprentissage</li>
-					<li>Sorbonne Université - Faculté des Sciences et Ingénieurie</li>
-					<li> Unités d'enseignement : Développement Web - Système d'exploitation et Shells 
-					- Programmation Orientée Objet - Langage C avancé - Programmation fonctionnelle 
-					- Mathématiques Discrètes - Structure de données - Bases de données </li>
-				</ul>
-				<p class="annee">2023 - 2024</p>
-			</div>
+$('#play').addEventListener('click',()=>go(Math.max(1,st.lv)));
+$('#fast').addEventListener('click',()=>{st.lv=5;st.open=true;save();render();$('#niveau-1').scrollIntoView();});
+$('#mode').addEventListener('click',()=>{if(st.lv>=5){st={lv:0,coins:[],open:false};save();render();window.scrollTo(0,0);toast('NOUVELLE PARTIE');}else{st.lv=5;st.open=true;save();render();toast('TOUT EST DÉBLOQUÉ');}});
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.next)));
+$$('.hud nav a').forEach(a=>a.addEventListener('click',e=>{if(+a.dataset.l>st.lv){e.preventDefault();toast('NIVEAU VERROUILLÉ · OU CLIQUE SUR MODE RAPIDE');}}));
 
+const showKey=()=>{$('#keybox').hidden=false;$('#key').focus();};
+const unlock=()=>{const k=$('#key');k.classList.add('fly');setTimeout(()=>{st.open=true;save();render();const t=$('#tree');t.classList.add('opening');setTimeout(()=>t.classList.remove('opening'),900);toast('ARBRE DE COMPÉTENCES OUVERT');},550);};
+$('#key').addEventListener('click',unlock);
+$('#answer').addEventListener('submit',e=>{e.preventDefault();const v=$('#rep').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^(une|la)\s+/,'');
+  if(['cle','clef'].includes(v)){$('#msg').textContent='Bravo, c\'était bien la clé ! La voilà :';showKey();}
+  else $('#msg').textContent=v?'Ce n\'est pas ça. Indice : elle ouvre les serrures.':'Écris une réponse avant de vérifier.';});
+$('#cheat').addEventListener('click',()=>{$('#msg').textContent='Tricheur repéré… mais BYTE ne dira rien. Voici la clé :';showKey();});
 
-			<div class="block formation">
-				<h3>PORTAIL SCIENCES FORMELLES</h3>
-				<ul>
-					<li>Cycle d'intégration (bac +1)</li>
-					<li>Sorbonne Université - Faculté des Sciences et Ingénieurie</li>
-					<li>Unités d'enseignement : Eléments de programmation - Analyse - Algèbre - Probabilités - Mécanique des solides et fluides- Thermodynamique - Anglais </li>
-				</ul>
-				<p class="annee">2022 - 2023</p>
-			</div>
+const grab=n=>{if(st.coins.includes(n))return false;st.coins.push(n);save();render();toast(st.coins.length===5?'5/5 · TOUS LES SECRETS TROUVÉS !':'PIÈCE TROUVÉE · '+st.coins.length+'/5');return true;};
+$$('.coin').forEach(c=>c.addEventListener('click',()=>grab(+c.dataset.coin)));
+$$('.chip.bug').forEach(c=>c.addEventListener('click',()=>{if(grab(3))toast('BUG CORRIGÉ · PIÈCE '+st.coins.length+'/5');}));
+let seq=[];
+$('#insert').addEventListener('click',()=>{if(grab(1))toast('PIÈCE INSÉRÉE · CRÉDIT 1 · '+st.coins.length+'/5');});
+$('#bot1').addEventListener('click',()=>{const got=grab(2);$('#bub1').innerHTML='<b>BYTE</b>'+(got?'Hé, ça chatouille ! Tiens, prends cette pièce pour ta curiosité.':'Tu as déjà ma pièce, petit malin !');});
 
-			<div class="block formation">
-				<h3>BACCALAURÉAT SCIENTIFIQUE</h3>
-				<ul>
-					<li>Diplôme spécialisé en sciences</li>
-					<li>Mention bien</li>
-					<li>Options : Mathématiques / Physique / SVT</li>
-					<li>Lycée Sahoui Aldjia</li>
-				</ul>
-				<p class="annee">2021 - 2022</p>
-			</div>
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drawItems=f=>{$('#items').innerHTML=P.filter(p=>f==='all'||p.f===f).map(p=>`<article class="panel item"><span class="rar r-${p.r}">${p.rn}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><p class="stack">${esc(p.s)}</p>${p.l?`<a href="${esc(p.l)}" target="_blank" rel="noopener">${esc(p.lt||'Voir sur GitHub ▸')}</a>`:''}</article>`).join('');};
+$$('.filters button[data-f]').forEach(b=>b.addEventListener('click',()=>{$$('.filters button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawItems(b.dataset.f);seq=seq.concat(b.dataset.f).slice(-3);if(seq.join()==='ia,dev,pro'&&!st.coins.includes(5)){grab(5);setTimeout(()=>toast('COFFRE SECRET OUVERT · PIÈCE '+st.coins.length+'/5'),50);}}));
+drawItems('all');
 
+const txt='Bienvenue dans mon portfolio ! Découvre mon parcours, mes compétences et mes projets au fil des niveaux.';
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)$('#type').textContent=txt;else{let i=0;const t=()=>{if(i<=txt.length){$('#type').textContent=txt.slice(0,i++);setTimeout(t,24);}};t();}
 
-			<!--Compétences en images-->
-			<br>
-			<p>Avant de réaliser un projet, il faut d'abord débloquer les compétences requises.</p>
-			<p>Pour accéder au prochain niveau, vous devez d'abord résoudre cette énigme qui vous permettera
-				d'avoir la clé pour ouvrir le coffret des compétences : </p>
-
-			<center>
-			<p id="enigme">Quand tu m'as, tout s'ouvre devant toi,<br>
-				Je suis petite, mais ma puissance est là.<br>
-				Le prisonnier espère, en moi, trouver la libérté,<br>
-				Qui suis-je donc, dans cette énigme présentée ?
-			</p>
-
-			
-				<label for="reponse">Votre réponse :</label>
-				<input type="text" id="reponse" placeholder="Entrez votre réponse">
-				<button onclick="verifierReponse()">Vérifier</button>
-			</center>
-		
-			<p><u> Indice : La réponse est sous vos yeux !</u></p>
-			<span>Vous ne trouvez pas ?</span>
-			<button class="tricher" onclick="afficheCle()">Tricher</button>
-			<center><a><img src="images/cle.png" alt="image" id="cle" style="display: none;"></a></center>
-			<br><br>
-			
-			<div id="images" style="display: none;">
-				<img class="images" src="images/python.png" alt="image">
-				<img class="images" src="images/c.png" alt="image">
-				<img class="images" src="images/jupyter.png" alt="image">
-				<img class="images" src="images/java.png" alt="image">
-				<img class="images" src="images/bash.png" alt="image">
-				<img class="images" src="images/html.png" alt="image">
-				<img class="images" src="images/css.png" alt="image">
-				<img class="images" src="images/javascript.png"
-					alt="image">
-				<img class="images" src="images/bootstrap.png"
-					alt="image">
-				<img class="images" src="images/vscode.png" alt="image">
-				<img class="images" src="images/sql.png" alt="image">
-				<img class="images" src="images/php.png" alt="image">
-				<img class="images" src="images/office.png" alt="image">
-				<img class="images" src="images/canva.png" alt="image">
-				<img class="images" src="images/ocaml.png" alt="image">
-				<br>
-				<p>Bravo ! <br> vous avez maintenant débloqué les compétences requises pour accéder au niveau 3.</p>
-				<button id="affiche">Afficher les projets</button>
-			</div>
-
-			
-
-		</div>
-
-
-		<!-- PROJETS -->
-		<div class="pos" id="pospj"></div>
-		<div class="block hidden" id="projets">
-			<h2 class="niveau">NIVEAU 3</h2>
-			<h2>Projets universitaires</h2>
-			<p>Dans cette section, vous allez retrouver divers projets universitaires que j'ai réalisé, avec pour chacun un lien correspondant vers GitHub </p>
-			<div class="block">
-				<center><h3>Projet Vélo</h3></center>
-				<p>Mise en oeuvre des concepts et méthodes de mécanique physique, en s'appuyant sur le langage de
-					programmation python</p>
-				<ul>
-					<li>Evolution mécanique d'un cycliste (Puissance développée, Transmission des forces...)</li>
-					<li>Traitement et visualisation des données (Numpy, Matplotlib)</li>
-					<li>Soutenance et présentation finale du projet</li>
-				</ul>
-				<a href="https://github.com/slylyes/Projet-Velo" target="_blank">Voir le projet sur GitHub</a>
-			</div>
-			<div class="block">
-				<center><h3>Projet Automates</h3></center>
-				<p>Etude des automates finis et langages, en se basant sur le langage de programmation python</p>
-				<ul>
-					<li>Utilisation du logiciel JFLAP</li>
-					<li>Création, détérminisation et minimisation d'automates</li>
-				</ul>
-				<a href="https://github.com/slylyes/Projet-Automates" target="_blank">Voir le projet sur GitHub</a>
-			</div>
-			<div class="block">
-				<center><h3>Projet Portfolio</h3></center>
-				<p>Création d'un portfolio en ligne en utilisant différent langages dédiées au web</p>
-				<ul>
-					<li>Création d'une page web responsive avec BootStrap</li>
-					<li>Utilisation de html, css, javascript</li>
-				</ul>
-				<a href="https://github.com/slylyes/slylyes.github.io" target="_blank">Voir le projet sur GitHub</a>
-			</div>
-			<div class="block">
-				<center><h3>Projet Ecosys</h3></center>
-				<p>Simulation d'un écosysteme "Proies-Prédateurs", en utilisant le langage C</p>
-				<ul>
-					<li>Structure de données sous forme de liste chainées</li>
-					<li>Manipulation de fichiers</li>
-					<li>Simulation et évolution du monde de l'écosysteme</li>
-					<li>Représentaion graphique avec GnuPlot</li>
-				</ul>
-				<a href="https://github.com/slylyes/Ecosys" target="_blank">Voir le projet sur GitHub</a>
-			</div>
-			
-			<img src="images/goku.png" id="goku" alt="image">
-			<button id="boutonfin" onclick="typeFinText()">Parler avec Goku</button> <br>
-			<div class="bubble">
-				<span id="fin"></span> <br>
-			</div>
-			<br><br><br>
-			<button id="affichee">Me contacter</button>
-		</div>
-
-		<!-- Contact -->
-		<div class="pos" id="posc"></div>
-		<div class="block hidden" id="contact">
-			<h2 class="niveau"> NIVEAU FINAL</h2>
-			<h2>Contact</h2>
-			<p>Félicitation ! vous êtes maintenant au niveau final et vous pouvez désormais me contacter via les liens ci-dessous :<p>
-			<div class="img">
-				<a href="https://github.com/slylyes" target="_blank" ><img class="lien" src="images/github.png" alt="image"></a>
-				<a href="mailto:sidali04lyes@gmail.com" target="_blank"><img class="lien" src="images/mail.png" alt="image"></a>
-				<a href="https://www.linkedin.com/in/lyes-sid-ali-5bb17b268" target="_blank"><img class="lien" src="images/linkedin.png" alt="image"></a>
-				<a target="_blank" href="CV_Lyes_SIDALI.pdf"><img src="images/cv.png" class="lien" salt="image"></a>
-			</div>
-			
-		</div>
-
-
-	</main>
-
-
-
-	<footer>
-		<p>© (dernière màj : 6 Janvier 2024) - Lyes SID ALI - Portfolio </p>
-	</footer>
-
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.hud nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.level').forEach(s=>io.observe(s));
+const SP=[['inv',false],['ghost',true],['star',false],['inv',true],['ghost',false]];
+$$('.level').forEach((lv,i)=>{for(let k=0;k<3;k++){const [id,big]=SP[(i+k)%SP.length];const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('class','sprite'+(big?' big':'')+(k===2?' bob':''));el.setAttribute('aria-hidden','true');el.innerHTML='<use href="#'+id+'"/>';el.style.top=(12+k*30+((i*17)%14))+'%';if(k===2){el.style.right=(4+(i*7)%10)+'%';}else{el.style.left='0';el.style.animationDuration=(26+k*14+i*3)+'s';el.style.animationDelay=(-(i*5+k*9))+'s';}lv.appendChild(el);}});
+{const lv=$('#niveau-3');const t=document.createElement('button');t.type='button';t.className='sprite target';t.dataset.coin='4';t.setAttribute('aria-label','Envahisseur');t.innerHTML='<svg viewBox="0 0 11 8" aria-hidden="true"><use href="#inv"/></svg>';t.style.top='34%';t.style.left='0';t.style.animationDuration='16s';t.addEventListener('click',()=>{t.classList.add('boom');setTimeout(()=>{if(grab(4))toast('ENVAHISSEUR ABATTU · PIÈCE '+st.coins.length+'/5');},300);});lv.appendChild(t);}
+render();
+}
+</script>
 </body>
-
-
-
 </html>
-
-<script src="scripts/script.js"></script>
-
-
-<!--
-
-Structure generale : 
-	_des effets hover 
-	_animations et effets ...
-
-	
-
-Header : 
-	_un effet class active
-	_animations et effets ...
-
-Main:
-	_projets universitaires
-		chaque projet une petite animation
-
-
-
-	
--->
